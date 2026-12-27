@@ -1,197 +1,75 @@
 # RU Digital
 
-Uma aplicação web moderna para gerenciamento digital do Restaurante Universitário (RU), permitindo consultas de cardápio, reservas de refeições e controle de acesso.
+Protótipo de interface para um aplicativo do Restaurante Universitário da UFERSA (campus Pau dos Ferros), feito em React e TypeScript e publicado na AWS Amplify.
 
-## Visão Geral
+> **Estado do projeto:** protótipo de front-end. A tela de acesso, a navegação e a chamada à API externa funcionam. Cardápio, saldo e movimentações são dados de exemplo; não há servidor próprio, login nem pagamento.
 
-O RU Digital é uma solução completa que moderniza a experiência dos usuários do Restaurante Universitário, oferecendo funcionalidades como:
+![Tela de acesso do RU Digital com o DevTools exibindo a chamada à API externa](docs/screenshots/app-interface-api.png)
 
-- 📋 Consulta de cardápio diário
-- 🎫 Reserva de refeições online
-- 👤 Gerenciamento de perfil de usuário
-- 📊 Histórico de refeições
-- 🔐 Autenticação segura de usuários
-- 📱 Interface responsiva e intuitiva
+## O que já funciona
 
-## Capturas de Tela
+- **Confirmação de refeição:** o botão ativa um ticket na tela por 30 segundos, com contagem regressiva.
+- **Sugestão do dia:** um prato aleatório é buscado na API pública [TheMealDB](https://www.themealdb.com/).
+- **Navegação em três abas:** Acesso, Carteira e Extrato.
 
-Prints do desenvolvimento e da implantação do RU Digital:
+## O que ainda é demonstração
 
-![Tela de acesso do RU Digital com o DevTools exibindo a chamada à API externa de sugestão de prato](docs/screenshots/app-interface-api.png)
-*Tela de acesso e cardápio, com a integração à API externa (TheMealDB) usada na sugestão do dia.*
+- O ícone de QR Code é ilustrativo e não gera um código válido.
+- O cardápio, o saldo e as movimentações estão fixos no código.
+- O botão de recarga por PIX e a aba Extrato ainda não têm função.
 
-![Deploy da aplicação na AWS Amplify](docs/screenshots/deploy-amplify.png)
-*Publicação da branch `staging` via AWS Amplify Hosting.*
+## Próximos passos
 
-![Depuração da aplicação com o console do navegador aberto](docs/screenshots/app-interface-console.png)
-*Testes e depuração da interface durante o desenvolvimento.*
+- [ ] API própria para cardápio e reservas
+- [ ] Autenticação de usuários
+- [ ] QR Code real para a catraca
+- [ ] Histórico de refeições
 
-## Stack Tecnológico
+## Tecnologias
 
-- **Frontend**: React 18+ com TypeScript
-- **Build Tool**: Vite
-- **Styling**: CSS/Tailwind CSS
-- **Linting**: ESLint com suporte a TypeScript
+React 19 · TypeScript · Vite · Tailwind CSS 4 · Axios · AWS Amplify
 
-## Instalação e Setup
+## Como executar
 
-### Pré-requisitos
+É preciso ter o Node.js e o npm instalados.
 
-- Node.js 16+ instalado
-- npm ou yarn
-
-### Passos de Instalação
-
-1. Clone o repositório:
 ```bash
 git clone https://github.com/Iucasoa/RU_Digital.git
 cd RU_Digital
-```
-
-2. Instale as dependências:
-```bash
 npm install
-```
-
-3. Inicie o servidor de desenvolvimento:
-```bash
 npm run dev
 ```
 
-4. Acesse a aplicação em `http://localhost:5173`
+Depois, abra `http://localhost:5173`.
 
-## Scripts Disponíveis
+| Comando | Função |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` | Verificação de tipos e build de produção |
+| `npm run preview` | Pré-visualização do build |
+| `npm run lint` | ESLint |
 
-```bash
-# Inicia o servidor de desenvolvimento com HMR
-npm run dev
+## Estrutura
 
-# Build para produção
-npm run build
-
-# Preview da build de produção
-npm run preview
-
-# Verifica linting
-npm run lint
+```text
+src/
+├── App.tsx      # telas, estados e chamada à API
+├── index.css    # estilos globais e Tailwind
+└── main.tsx     # ponto de entrada
 ```
 
-## Estrutura do Projeto
+## Desenvolvimento e implantação
 
-```
-├── src/
-│   ├── components/        # Componentes React reutilizáveis
-│   ├── pages/            # Páginas da aplicação
-│   ├── services/         # Serviços de API
-│   ├── types/            # Definições de tipos TypeScript
-│   ├── App.tsx           # Componente principal
-│   └── main.tsx          # Ponto de entrada
-├── public/               # Arquivos estáticos
-├── index.html            # HTML principal
-└── package.json          # Dependências do projeto
-```
+![Deploy da aplicação na AWS Amplify](docs/screenshots/deploy-amplify.png)
+*Publicação da branch `staging` na AWS Amplify.*
 
-## Funcionalidades Principais
+![Depuração com o console do navegador aberto](docs/screenshots/app-interface-console.png)
+*Testes da interface durante o desenvolvimento.*
 
-### Autenticação
-- Login com credenciais universitárias
-- Recuperação de senha
-- Gerenciamento de sessão segura
+## Autor
 
-### Cardápio
-- Visualização de pratos disponíveis por dia
-- Informações nutricionais
-- Filtros por tipo de refeição
-
-### Reservas
-- Reservar refeições com antecedência
-- Cancelamento de reservas
-- Confirmação via QR Code
-
-### Perfil
-- Edição de dados pessoais
-- Histórico de refeições consumidas
-- Preferências alimentares
-
-## Configuração ESLint
-
-Para desenvolvimento em produção, ative as verificações de tipo com ESLint:
-
-```js
-// eslint.config.js
-import tseslint from 'typescript-eslint'
-
-export default defineConfig([
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      tseslint.configs.recommendedTypeChecked,
-      // ou para regras mais rigorosas:
-      // tseslint.configs.strictTypeChecked,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-    },
-  },
-])
-```
-
-Para regras específicas do React, instale e configure:
-
-```bash
-npm install --save-dev eslint-plugin-react-x eslint-plugin-react-dom
-```
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      reactX.configs['recommended-typescript'],
-      reactDom.configs.recommended,
-    ],
-  },
-])
-```
-
-## Variáveis de Ambiente
-
-Crie um arquivo `.env.local` com as seguintes variáveis:
-
-```env
-VITE_API_URL=http://localhost:3000/api
-VITE_API_TIMEOUT=5000
-```
-
-## Performance
-
-- ✅ HMR (Hot Module Replacement) ativado em desenvolvimento
-- ✅ Build otimizado com Vite
-- ✅ Code splitting automático
-- ✅ Lazy loading de rotas
-
-## Contribuindo
-
-1. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
-2. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-3. Push para a branch (`git push origin feature/AmazingFeature`)
-4. Abra um Pull Request
+**João Lucas Oliveira de Andrade** · [@Iucasoa](https://github.com/Iucasoa) · Engenharia de Computação, UFERSA
 
 ## Licença
 
-Este projeto está sob a licença MIT. Veja o arquivo LICENSE para mais detalhes.
-
-## Contato
-
-Para dúvidas ou sugestões, abra uma issue no repositório.
-
----
-
-**Desenvolvido com ❤️ para melhorar a experiência do RU**
+Distribuído sob a licença MIT. Veja [LICENSE](LICENSE).
